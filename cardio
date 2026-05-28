@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardio + Calisthenics treniruotės timeris</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .top {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #d1d5db;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .screen {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: background 0.25s ease;
+    }
+
+    .work-mode {
+      background: linear-gradient(135deg, rgba(22,101,52,0.95), rgba(34,197,94,0.75));
+    }
+
+    .rest-mode {
+      background: linear-gradient(135deg, rgba(146,64,14,0.95), rgba(245,158,11,0.75));
+    }
+
+    .done-mode {
+      background: linear-gradient(135deg, rgba(49,46,129,0.95), rgba(99,102,241,0.75));
+    }
+
+    .status {
+      font-size: 18px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .exercise {
+      font-size: 34px;
+      font-weight: 900;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: #f8fafc;
+      opacity: 0.95;
+      min-height: 72px;
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .timer {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 18px 0;
+      letter-spacing: -3px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 100%;
+      background: white;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta div {
+      background: rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .meta strong {
+      display: block;
+      font-size: 21px;
+      color: white;
+      margin-top: 4px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .start {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .pause {
+      background: #facc15;
+      color: #422006;
+    }
+
+    .reset {
+      background: #ef4444;
+      color: white;
+    }
+
+    .next {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .setting-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .toggle-row label {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .exercise-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .exercise-card input {
+      margin-top: 3px;
+    }
+
+    .exercise-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .exercise-card span {
+      display: block;
+      color: #d1d5db;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .hint {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .exercise {
+        font-size: 27px;
+      }
+
+      .timer {
+        font-size: 72px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .setting-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top">
+      <div class="badge">Cardio + calisthenics mixas</div>
+      <h1>Greitam rezultatui namuose</h1>
+      <p class="subtitle">Pasirenki pratimus, spaudi startą, o timeris pats rodo ką daryti ir kada ilsėtis.</p>
+    </div>
+
+    <section class="screen" id="screen">
+      <div class="status" id="status">Pasiruošk</div>
+      <div class="exercise" id="exercise">Mountain climbers</div>
+      <div class="description" id="description">Atsistok į atsispaudimo poziciją ir pakaitomis trauk kelius prie krūtinės.</div>
+      <div class="timer" id="timer">35</div>
+
+      <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="meta">
+        <div>Ratas <strong id="roundText">1 / 3</strong></div>
+        <div>Pratimas <strong id="exerciseText">1 / 5</strong></div>
+        <div>Režimas <strong id="modeText">Darbas</strong></div>
+      </div>
+    </section>
+
+    <div class="buttons">
+      <button class="start" id="startBtn">Start</button>
+      <button class="pause" id="pauseBtn">Pauzė</button>
+      <button class="next" id="nextBtn">Kitas</button>
+      <button class="reset" id="resetBtn">Iš naujo</button>
+    </div>
+
+    <section class="panel">
+      <h2>Nustatymai</h2>
+
+      <div class="setting-grid">
+        <label>
+          Pratimo laikas
+          <input id="workInput" type="number" value="35" min="10" max="180" />
+        </label>
+
+        <label>
+          Pauzė tarp pratimų
+          <input id="restInput" type="number" value="25" min="5" max="180" />
+        </label>
+
+        <label>
+          Pauzė tarp ratų
+          <input id="roundRestInput" type="number" value="60" min="10" max="300" />
+        </label>
+
+        <label>
+          Ratų kiekis
+          <input id="roundInput" type="number" value="3" min="1" max="10" />
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <label><input id="randomInput" type="checkbox" checked /> Random pratimų tvarka</label>
+        <label><input id="soundInput" type="checkbox" checked /> Garsai</label>
+      </div>
+
+      <p class="hint">
+        Palikti tik pratimai, kurie normaliai kelia pulsą ir degina kalorijas.
+        Plank ir keli core pratimai palikti kaip aktyvus atsikvėpimas.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Pasirink pratimus</h2>
+
+      <div class="toggle-row" style="margin: 0 0 12px 0;">
+        <button class="next" id="selectAllBtn" type="button">Pažymėti visus</button>
+        <button class="next" id="selectStarterBtn" type="button">Lengvesnis startas</button>
+      </div>
+
+      <div class="exercise-grid" id="exerciseGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const allExercises = [
+      {
+        name: 'Mountain climbers',
+        type: 'Cardio',
+        beginner: true,
+        description: 'Atsistok į atsispaudimo poziciją: rankos ant grindų, kojos ištiestos. Pakaitomis trauk kelius prie krūtinės lyg bėgtum vietoje.'
+      },
+      {
+        name: 'Atsispaudimai',
+        type: 'Jėga',
+        beginner: true,
+        description: 'Atsigulk veidu į grindis. Atsiremk delnais ties pečiais ir kelk kūną aukštyn bei leisk žemyn.'
+      },
+      {
+        name: 'Squats / pritūpimai',
+        type: 'Kojos',
+        beginner: true,
+        description: 'Leiskis žemyn lyg sėstum ant kėdės ir stokis atgal aukštyn. Nugara tiesesnė.'
+      },
+      {
+        name: 'High knees',
+        type: 'Cardio',
+        beginner: true,
+        description: 'Bėk vietoje ir kelk kelius kuo aukščiau. Rankomis judėk kaip tikrame bėgime.'
+      },
+      {
+        name: 'Plank',
+        type: 'Poilsinis core',
+        beginner: true,
+        description: 'Atsiremk dilbiais į grindis ir laikyk kūną tiesų. Čia gali šiek tiek atgauti kvėpavimą.'
+      },
+      {
+        name: 'Jumping jacks',
+        type: 'Cardio',
+        beginner: true,
+        description: 'Pašok išskėsdamas kojas į šonus ir pakeldamas rankas virš galvos.'
+      },
+      {
+        name: 'Shadow boxing',
+        type: 'Cardio',
+        beginner: true,
+        description: 'Mušk į orą viena ranka, tada kita. Judėk vietoje ir laikyk tempą.'
+      },
+      {
+        name: 'Kojų kėlimas gulint',
+        type: 'Presas',
+        beginner: true,
+        description: 'Gulint ant nugaros kelk abi kojas aukštyn ir lėtai leisk žemyn.'
+      },
+      {
+        name: 'Burpees',
+        type: 'Cardio',
+        beginner: false,
+        description: 'Pritūpk, rankos ant žemės, kojos atgal, grįžk ir pašok aukštyn.'
+      },
+      {
+        name: 'Jump squats',
+        type: 'Kojos + cardio',
+        beginner: false,
+        description: 'Padaryk pritūpimą ir stodamasis pašok į viršų.'
+      },
+      {
+        name: 'Plank shoulder taps',
+        type: 'Core',
+        beginner: false,
+        description: 'Atsispaudimo pozicijoje viena ranka liesk priešingą petį.'
+      },
+      {
+        name: 'Reverse lunges',
+        type: 'Kojos',
+        beginner: true,
+        description: 'Ženk viena koja atgal, leiskis žemyn ir grįžk į stovimą poziciją.'
+      },
+      {
+        name: 'Skaters',
+        type: 'Cardio',
+        beginner: false,
+        description: 'Šok į šonus nuo vienos kojos ant kitos lyg čiuožėjas.'
+      },
+      {
+        name: 'Bear crawl hold',
+        type: 'Poilsinis core',
+        beginner: false,
+        description: 'Keturkojoje pozicijoje pakelk kelius kelis centimetrus nuo grindų ir laikyk.'
+      }
+    ];
+
+    let workout = [];
+    let currentExercise = 0;
+    let currentRound = 1;
+    let phase = 'work';
+    let isRunning = false;
+    let timerInterval = null;
+    let secondsLeft = 35;
+    let phaseTotal = 35;
+
+    const screen = document.getElementById('screen');
+    const statusEl = document.getElementById('status');
+    const exerciseEl = document.getElementById('exercise');
+    const descriptionEl = document.getElementById('description');
+    const timerEl = document.getElementById('timer');
+    const progressEl = document.getElementById('progress');
+    const roundText = document.getElementById('roundText');
+    const exerciseText = document.getElementById('exerciseText');
+    const modeText = document.getElementById('modeText');
+    const exerciseGrid = document.getElementById('exerciseGrid');
+
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const selectAllBtn = document.getElementById('selectAllBtn');
+    const selectStarterBtn = document.getElementById('selectStarterBtn');
+
+    const workInput = document.getElementById('workInput');
+    const restInput = document.getElementById('restInput');
+    const roundRestInput = document.getElementById('roundRestInput');
+    const roundInput = document.getElementById('roundInput');
+    const randomInput = document.getElementById('randomInput');
+    const soundInput = document.getElementById('soundInput');
+
+    function renderExerciseCheckboxes() {
+      exerciseGrid.innerHTML = '';
+
+      allExercises.forEach((exercise, index) => {
+        const card = document.createElement('label');
+        card.className = 'exercise-card';
+
+        card.innerHTML = `
+          <input type="checkbox" class="exerciseCheck" value="${index}" ${exercise.beginner ? 'checked' : ''}>
+          <div>
+            <strong>${exercise.name}</strong>
+            <span>${exercise.description}</span>
+          </div>
+        `;
+
+        exerciseGrid.appendChild(card);
+      });
+    }
+
+    function getSelectedExercises() {
+      const checks = Array.from(document.querySelectorAll('.exerciseCheck:checked'));
+
+      const selected = checks.map(check => {
+        return allExercises[Number(check.value)];
+      });
+
+      return selected.length ? selected : allExercises.filter(ex => ex.beginner);
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+
+      return copy;
+    }
+
+    function buildWorkout() {
+      const selected = getSelectedExercises();
+      workout = randomInput.checked ? shuffle(selected) : selected;
+    }
+
+    function getWorkTime() {
+      return Number(workInput.value) || 35;
+    }
+
+    function getRestTime() {
+      return Number(restInput.value) || 25;
+    }
+
+    function getRoundRestTime() {
+      return Number(roundRestInput.value) || 60;
+    }
+
+    function getTotalRounds() {
+      return Number(roundInput.value) || 3;
+    }
+
+    function shortBeep() {
+      if (!soundInput.checked) return;
+
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.frequency.value = 880;
+        gainNode.gain.value = 0.08;
+
+        oscillator.start();
+
+        setTimeout(() => {
+          oscillator.stop();
+          audioCtx.close();
+        }, 140);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    function longBeep() {
+      if (!soundInput.checked) return;
+
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.frequency.value = 520;
+        gainNode.gain.value = 0.09;
+
+        oscillator.start();
+
+        setTimeout(() => {
+          oscillator.stop();
+          audioCtx.close();
+        }, 700);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    function updateScreen() {
+      screen.classList.remove('work-mode', 'rest-mode', 'done-mode');
+
+      timerEl.textContent = secondsLeft;
+      roundText.textContent = `${Math.min(currentRound, getTotalRounds())} / ${getTotalRounds()}`;
+      exerciseText.textContent = `${Math.min(currentExercise + 1, workout.length)} / ${workout.length}`;
+
+      const percent = Math.max(0, (secondsLeft / phaseTotal) * 100);
+      progressEl.style.width = `${percent}%`;
+
+      const current = workout[currentExercise] || workout[0];
+      const next = workout[(currentExercise + 1) % workout.length] || current;
+
+      if (phase === 'done') {
+        statusEl.textContent = 'Baigta';
+        exerciseEl.textContent = 'Šaunuolis. Treniruotė baigta.';
+        descriptionEl.textContent = 'Atsigerk vandens ir ramiai atsikvėpk.';
+        timerEl.textContent = '✓';
+        modeText.textContent = 'Baigta';
+        progressEl.style.width = '100%';
+        screen.classList.add('done-mode');
+        return;
+      }
+
+      if (phase === 'work') {
+        statusEl.textContent = 'Daryk dabar';
+        exerciseEl.textContent = current.name;
+        descriptionEl.textContent = current.description;
+        modeText.textContent = 'Darbas';
+        screen.classList.add('work-mode');
+      }
+
+      if (phase === 'rest') {
+        statusEl.textContent = 'Pauzė tarp pratimų';
+        exerciseEl.textContent = `Toliau: ${next.name}`;
+        descriptionEl.textContent = next.description;
+        modeText.textContent = 'Pauzė';
+        screen.classList.add('rest-mode');
+      }
+
+      if (phase === 'roundRest') {
+        statusEl.textContent = 'Pauzė tarp ratų';
+        exerciseEl.textContent = `Toliau: ${workout[0].name}`;
+        descriptionEl.textContent = 'Kvėpuok ramiau ir pasiruošk kitam ratui.';
+        modeText.textContent = 'Rato pauzė';
+        screen.classList.add('rest-mode');
+      }
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+
+      isRunning = true;
+      startBtn.textContent = 'Vyksta';
+
+      longBeep();
+
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        updateScreen();
+
+        if (secondsLeft <= 3 && secondsLeft > 0) {
+          shortBeep();
+        }
+
+        if (secondsLeft <= 0) {
+          longBeep();
+          nextPhase();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      startBtn.textContent = 'Tęsti';
+      clearInterval(timerInterval);
+    }
+
+    function nextPhase() {
+      if (phase === 'work') {
+        const isLastExercise = currentExercise >= workout.length - 1;
+        const isLastRound = currentRound >= getTotalRounds();
+
+        if (isLastExercise && isLastRound) {
+          finishWorkout();
+          return;
+        }
+
+        if (isLastExercise) {
+          phase = 'roundRest';
+          secondsLeft = getRoundRestTime();
+        } else {
+          phase = 'rest';
+          secondsLeft = getRestTime();
+        }
+      } else if (phase === 'rest') {
+        currentExercise++;
+        phase = 'work';
+        secondsLeft = getWorkTime();
+      } else if (phase === 'roundRest') {
+        currentRound++;
+        currentExercise = 0;
+
+        if (randomInput.checked) {
+          workout = shuffle(getSelectedExercises());
+        }
+
+        phase = 'work';
+        secondsLeft = getWorkTime();
+      }
+
+      phaseTotal = secondsLeft;
+      updateScreen();
+    }
+
+    function finishWorkout() {
+      pauseTimer();
+      phase = 'done';
+      updateScreen();
+    }
+
+    function resetWorkout() {
+      pauseTimer();
+      buildWorkout();
+
+      currentExercise = 0;
+      currentRound = 1;
+      phase = 'work';
+
+      secondsLeft = getWorkTime();
+      phaseTotal = secondsLeft;
+
+      startBtn.textContent = 'Start';
+
+      updateScreen();
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    nextBtn.addEventListener('click', () => {
+      longBeep();
+      nextPhase();
+    });
+
+    resetBtn.addEventListener('click', resetWorkout);
+
+    workInput.addEventListener('change', resetWorkout);
+    restInput.addEventListener('change', resetWorkout);
+    roundRestInput.addEventListener('change', resetWorkout);
+    roundInput.addEventListener('change', resetWorkout);
+    randomInput.addEventListener('change', resetWorkout);
+
+    exerciseGrid.addEventListener('change', resetWorkout);
+
+    selectAllBtn.addEventListener('click', () => {
+      document.querySelectorAll('.exerciseCheck').forEach(check => {
+        check.checked = true;
+      });
+
+      resetWorkout();
+    });
+
+    selectStarterBtn.addEventListener('click', () => {
+      document.querySelectorAll('.exerciseCheck').forEach((check, index) => {
+        check.checked = allExercises[index].beginner;
+      });
+
+      resetWorkout();
+    });
+
+    renderExerciseCheckboxes();
+    resetWorkout();
+
+    console.assert(Array.isArray(allExercises), 'Pratimai turi būti masyvas');
+    console.assert(allExercises.length > 5, 'Turi būti bent keli pratimai');
+    console.assert(typeof getWorkTime() === 'number', 'Laikas turi būti skaičius');
+  </script>
+</body>
+</html>
